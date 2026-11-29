@@ -7,6 +7,9 @@ They are the definition of one tool type, copied unchanged, byte for byte, from 
 
 | File | Repository | Path | Commit | SHA-256 |
 |---|---|---|---|---|
-| `agent-behavior-modelling.dis` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.dis` | `a9f978357ce1e98b9bd00c0624446c8c748a3eb1` | `a27739c838e3fe5464678d484ef3e1ccf9162fcd175cfc627ff9c7c0f8d6e4f9` |
+| `agent-behavior-modelling.abm.atd` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.abm.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `cbfec657a094ea2c1342642e4a10dab298962fce71a7708a50a452665ed7d383` |
+| `agent-behavior-modelling.atd` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `661258a51390e9c061a26dd56ab56b9147f61894d953dcea0f27ab782344109f` |
+| `agent-behavior-modelling.dis` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.dis` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `a27739c838e3fe5464678d484ef3e1ccf9162fcd175cfc627ff9c7c0f8d6e4f9` |
 | `agent-behavior-modelling.fbl` | `etalii.adp.ide.standalone` | `src/diagrams/agent-behavior-modelling/backend/EtAlii.Adp.Diagram.AgentBehaviorModelling/agent-behavior-modelling.fbl` | `30fa033bb8e9ed6d660b09f1b0ab3c9d82164972` | `2955ceaf57cd21ba54d3ba9e31ef7b007ffac3ec575d1510f1e5f2adeb18c298` |
-| `agent-behavior-modelling.md` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.md` | `a9f978357ce1e98b9bd00c0624446c8c748a3eb1` | `db3dfc69aeac552126f9b74cf5b18089443aeb0ccacd33c5cf2123e96ab91abb` |
+| `agent-behavior-modelling.md` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.md` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `db3dfc69aeac552126f9b74cf5b18089443aeb0ccacd33c5cf2123e96ab91abb` |
+| `agent-behavior-modelling.notation.atd` | `etalii.adp` | `definitions/diagrams/agent-behavior-modelling.notation.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `d2906f9c556d78d7c9b4b1197d08395e1cb3692f07da0fa1248c793ad6b09e36` |

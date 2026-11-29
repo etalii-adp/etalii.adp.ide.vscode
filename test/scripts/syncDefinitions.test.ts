@@ -29,6 +29,11 @@ const adpFiles: Record<string, string | Buffer> = {
   'definitions/diagrams/alpha.dis': specification('disl', 'acme/alpha', 'Alpha chart', { binding: 'alpha.fbl#a' }),
   'definitions/diagrams/alpha.fbl': crlf(binding({ a: { claims: { extensions: ['.alp'] }, template: { text: 'alpha: 1\r\n' } } })),
   // Bytes that are not UTF-8: a copy made through a string would change them.
+  // Gamma's tool description and its part (etalii.adp spec 095), and descriptions of other names beside them.
+  'definitions/diagrams/gamma.atd': 'atd 0.1\ndiagram other/gamma {}\n',
+  'definitions/diagrams/gamma.notation.atd': crlf('atd 0.1\npart of other/gamma\n'),
+  'definitions/diagrams/gamma-two.atd': 'atd 0.1\ndiagram other/gamma-two {}\n',
+  'definitions/diagrams/gamma/gamma.extra.atd': 'atd 0.1\n',
   'definitions/diagrams/alpha.md': Buffer.concat([Buffer.from('# Alpha chart éè →\r\n'), Buffer.from([0xff, 0xfe, 0x0a])]),
   // A relative reference with no file beside it: found by name in standalone.
   'definitions/diagrams/beta.dis': specification('disl', 'acme/beta-notes', 'Beta notes', { binding: 'beta.fbl#b' }),
@@ -241,12 +246,14 @@ describe('copying the definitions', () => {
       'delta/delta.des': 'etalii.adp:definitions/designers/delta.des',
       'delta/delta.fbl': 'etalii.adp:definitions/designers/delta.fbl',
       'delta/delta.md': 'etalii.adp:definitions/designers/delta.md',
+      'gamma/gamma.atd': 'etalii.adp:definitions/diagrams/gamma.atd',
       'gamma/gamma.dis': 'etalii.adp:definitions/diagrams/gamma.dis',
       'gamma/gamma.fbl': 'etalii.adp.ide.standalone:src/diagrams/gamma/backend/gamma.fbl',
       'gamma/gamma.md': 'etalii.adp:definitions/diagrams/gamma.md',
+      'gamma/gamma.notation.atd': 'etalii.adp:definitions/diagrams/gamma.notation.atd',
     };
     const copies = definitions(folder);
-    // A folder holds its three files and the record, and nothing else.
+    // A folder holds its three files, its tool type's description where it has one, and the record, and nothing else.
     expect(Object.keys(copies).filter((path) => !path.endsWith('/PROVENANCE.md'))).toEqual(Object.keys(sources));
     expect(Object.keys(copies).filter((path) => path.endsWith('/PROVENANCE.md'))).toHaveLength(4);
     for (const [path, source] of Object.entries(sources)) expect(copies[path], path).toBe(committed.get(source)!.toString('base64'));
@@ -333,6 +340,17 @@ describe('the manifest\'s contributions', () => {
     const first = [definitions(folder), bytesIn(folder, 'package.json').toString('utf8')];
     expect(run(folder, adp, standalone, adpFirst, 'HEAD').status).toBe(0);
     expect([definitions(folder), bytesIn(folder, 'package.json').toString('utf8')]).toEqual(first);
+  });
+});
+
+describe('a tool type\'s description (etalii.adp spec 095)', () => {
+  it('is copied with its parts, byte for byte and in the record, and nothing of another name is', () => {
+    const folder = synced();
+    const copied = Object.keys(definitions(folder)).filter((file) => file.endsWith('.atd'));
+    expect(copied).toEqual(['gamma/gamma.atd', 'gamma/gamma.notation.atd']);
+    expect(bytesIn(folder, 'definitions/gamma/gamma.notation.atd').equals(committed.get('etalii.adp:definitions/diagrams/gamma.notation.atd')!)).toBe(true);
+    expect(record(folder, 'gamma').map((row) => row[0])).toContain('gamma.notation.atd');
+    expect(run(folder, '--check').status).toBe(0);
   });
 });
 

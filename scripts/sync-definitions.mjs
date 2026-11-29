@@ -213,6 +213,11 @@ for (const [tool, path] of [...specifications].sort(([a], [b]) => ordinal(a, b))
   const files = [{ from: fromAdp, path }];
   const companion = `${withoutExtension(path)}.md`;
   if (fromAdp.has.has(companion)) files.push({ from: fromAdp, path: companion });
+  // The tool type's description (etalii.adp spec 095): the `.atd` of the specification's name and its parts, beside it.
+  const stem = withoutExtension(path);
+  for (const file of fromAdp.files) {
+    if (file === `${stem}.atd` || (file.startsWith(`${stem}.`) && file.endsWith('.atd') && !file.slice(stem.length + 1, -'.atd'.length).includes('/'))) files.push({ from: fromAdp, path: file });
+  }
   const instructions = `${withoutExtension(path)}/README.md`;
   if (fromAdp.has.has(instructions)) files.push({ from: fromAdp, path: instructions, name: instructionsFile });
   const { binding, bindings = binding ? [binding] : [] } = JSON.parse(fromAdp.bytes(path).toString('utf8')).persistence ?? {};
