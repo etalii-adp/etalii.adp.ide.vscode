@@ -4,6 +4,10 @@ All notable changes to **ADP: A Different Perspective** are listed here, newest 
 
 ## [Unreleased]
 
+### Added
+
+- **Settings:** the editor's Settings now have an **ADP** page. Under **Tools** it lists every tool, each with the version that opens its files: **Code**, the tool as the extension has run it so far, or **Definition**, the tool run from its ADP tool description. Every tool is at Code, and none can be changed yet: a tool's setting opens up when its Definition version arrives.
+
 ### Changed
 
 - **Knowledge:** a table now fills the whole width of the editor. Its columns are stretched in proportion to the widths you gave them, and they follow when the editor is resized, so every line of the table, grouped or not, ends at the same right edge. Where the columns need more room than the editor has, they keep their own widths and the table scrolls. Dragging a column's border still sets that column's own width.

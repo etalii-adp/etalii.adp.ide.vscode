@@ -90,6 +90,15 @@ const manifest = {
 // as they were, then its own in the order of the folders' names.
 const extension = (...extensions: string[]): string => `resourceExtname =~ /^\\.(${extensions.join('|')})$/`;
 const suggested = 'resourcePath in etalii.adp.suggested';
+/** The setting of a tool under ADP, Tools (etalii.adp spec 095): changeable to Definition when the tool is delivered as one. */
+function toolSetting(label: string, order: number, described: boolean): object {
+  const code = 'The tool as this extension has run it so far.';
+  const meaning = `Which version of ${label} opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.`;
+  return described
+    ? { type: 'string', enum: ['Code', 'Definition'], enumDescriptions: [code, 'The tool run from its ADP tool description.'], default: 'Code', scope: 'resource', order, markdownDescription: meaning }
+    : { type: 'string', enum: ['Code'], enumDescriptions: [code], default: 'Code', scope: 'resource', order, markdownDescription: `${meaning}\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed.` };
+}
+
 const contributions = {
   customEditors: [
     manifest.contributes.customEditors[1],
@@ -125,6 +134,16 @@ const contributions = {
     ],
   },
   keybindings: manifest.contributes.keybindings,
+  // etalii.adp spec 095: one setting per tool under ADP, Tools; none of the four is delivered as Definition.
+  configuration: {
+    title: 'ADP',
+    properties: {
+      'adp.tools.alphaChart': toolSetting('Alpha chart', 0, false),
+      'adp.tools.betaNotes': toolSetting('Beta notes', 1, false),
+      'adp.tools.deltaTable': toolSetting('Delta table', 2, false),
+      'adp.tools.gammaGraph': toolSetting('Gamma graph', 3, false),
+    },
+  },
 };
 
 let temporary: string;
@@ -196,7 +215,7 @@ const contributes = (folder: string): unknown => JSON.parse(bytesIn(folder, 'pac
 /** Every file under definitions/ with its bytes, by its `/`-separated path. */
 function definitions(folder: string): Record<string, string> {
   const found: Record<string, string> = {};
-  for (const tool of readdirSync(join(folder, 'definitions')).sort()) {
+  for (const tool of readdirSync(join(folder, 'definitions'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
     for (const file of readdirSync(join(folder, 'definitions', tool)).sort()) found[`${tool}/${file}`] = bytesIn(folder, `definitions/${tool}/${file}`).toString('base64');
   }
   return found;
@@ -314,6 +333,42 @@ describe('the manifest\'s contributions', () => {
     const first = [definitions(folder), bytesIn(folder, 'package.json').toString('utf8')];
     expect(run(folder, adp, standalone, adpFirst, 'HEAD').status).toBe(0);
     expect([definitions(folder), bytesIn(folder, 'package.json').toString('utf8')]).toEqual(first);
+  });
+});
+
+describe('the settings under ADP, Tools (etalii.adp spec 095)', () => {
+  const settings = (folder: string): Record<string, { enum: string[]; markdownDescription: string }> =>
+    (contributes(folder) as { configuration: { properties: Record<string, { enum: string[]; markdownDescription: string }> } }).configuration.properties;
+
+  it('a tool named in definitions/described.json can be set to Definition, and no other', () => {
+    const folder = synced();
+    writeFileSync(join(folder, 'definitions/described.json'), json({ described: ['beta', 'nowhere'] }));
+    expect(run(folder, adp, standalone, adpFirst, 'HEAD').status).toBe(0);
+    const found = settings(folder);
+    expect(found['adp.tools.betaNotes']).toEqual(toolSetting('Beta notes', 1, true));
+    expect(found['adp.tools.alphaChart']).toEqual(toolSetting('Alpha chart', 0, false));
+    expect(Object.keys(found)).toEqual(['adp.tools.alphaChart', 'adp.tools.betaNotes', 'adp.tools.deltaTable', 'adp.tools.gammaGraph']);
+    // The list is the plug-in's own, kept through a refresh, and --check holds the manifest to it.
+    expect(bytesIn(folder, 'definitions/described.json').toString('utf8')).toBe(json({ described: ['beta', 'nowhere'] }));
+    expect(run(folder, '--check').status).toBe(0);
+    writeFileSync(join(folder, 'definitions/described.json'), json({ described: [] }));
+    const result = run(folder, '--check');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('package.json');
+    // --manifest writes it from the copies and the list, with no clone.
+    const before = definitions(folder);
+    expect(run(folder, '--manifest').status).toBe(0);
+    expect(settings(folder)['adp.tools.betaNotes']).toEqual(toolSetting('Beta notes', 1, false));
+    expect(definitions(folder)).toEqual(before);
+    expect(run(folder, '--check').status).toBe(0);
+  });
+
+  it('a setting the script does not own, and another section, are left as they are', () => {
+    const folder = plugin();
+    const own = { title: 'ADP', properties: { 'adp.canvas.grid': { type: 'boolean', default: false }, 'adp.tools.oldThing': { type: 'string' } } };
+    writeFileSync(join(folder, 'package.json'), json({ ...manifest, contributes: { ...manifest.contributes, configuration: own } }));
+    expect(run(folder, adp, standalone, adpFirst, 'HEAD', ...add('alpha')).status).toBe(0);
+    expect(settings(folder)).toEqual({ 'adp.canvas.grid': { type: 'boolean', default: false }, 'adp.tools.alphaChart': toolSetting('Alpha chart', 0, false) });
   });
 });
 
