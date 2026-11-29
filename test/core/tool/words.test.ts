@@ -9,7 +9,8 @@ import { filesUnder } from '../files';
 // every specification and binding under definitions/, as test/words.test.ts of the Notion add-ons
 // reads them, so a tool type that is added is held to the rule without a change to this file.
 
-const folders = ['src/core/disl', 'src/core/desl', 'src/core/scene', 'src/core/tool'];
+// src/core/described/ runs a tool from its description and names no tool type either (etalii.adp spec 095).
+const folders = ['src/core/disl', 'src/core/desl', 'src/core/scene', 'src/core/tool', 'src/core/described'];
 const schema = 'fixtures/disl/disl.schema.json';
 const designerSchema = 'fixtures/tools/desl/desl.schema.json';
 

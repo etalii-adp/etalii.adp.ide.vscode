@@ -21,3 +21,13 @@ export function settingOf(displayName: string): string {
 export function versionOf(value: unknown, offered: boolean): ToolVersion {
   return value === 'Definition' && offered ? 'Definition' : 'Code';
 }
+
+/** What says, where a person looks at a tool, that it is open with its Definition version; nothing for the Code version, which shows nothing new. */
+export function versionMark(version: ToolVersion | undefined): string | undefined {
+  return version === 'Definition' ? 'Definition' : undefined;
+}
+
+/** The sentence that goes with the mark: which version has the document open, and what that is. */
+export function versionSentence(displayName: string): string {
+  return `${displayName}: open with the Definition version, the tool run from its ADP tool description. Its setting is under ADP, Tools.`;
+}

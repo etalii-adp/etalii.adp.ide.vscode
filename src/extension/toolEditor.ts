@@ -1,3 +1,5 @@
+import type { ToolVersion } from '../core/described/versions';
+import type { ToolVersions } from './toolVersions';
 import * as vscode from 'vscode';
 import type { Action, EditRequest, ElementMaker, Field, Source, TextSplice, ViewOptions } from '../core/frame/toolType';
 import { elementMaker } from '../core/frame/elementMaker';
@@ -65,6 +67,9 @@ export class OpenTool {
   links: LinkIndex | undefined;
   /** The tool types that make elements in the files the document names, for a relation's "Create" (etalii.adp spec 092, FR-025). */
   makers: readonly AnyToolType[] | undefined;
+
+  /** The version of its tool the document was opened with, which it keeps (etalii.adp spec 095). */
+  version: ToolVersion = 'Code';
 
   constructor(readonly type: AnyToolType, readonly document: vscode.TextDocument, readonly panel: vscode.WebviewPanel) {
     this.registrationUri = registrationUriOf(document.uri);
@@ -850,10 +855,10 @@ async function isReadOnly(document: vscode.TextDocument): Promise<boolean> {
  * file are Visual Studio Code's own.
  */
 export class ToolEditorProvider implements vscode.CustomTextEditorProvider {
-  constructor(private readonly context: vscode.ExtensionContext, private readonly type: AnyToolType, private readonly tools: Tools) {}
+  constructor(private readonly context: vscode.ExtensionContext, private readonly type: AnyToolType, private readonly tools: Tools, private readonly versions?: ToolVersions) {}
 
-  static register(context: vscode.ExtensionContext, type: AnyToolType, tools: Tools): vscode.Disposable {
-    return vscode.window.registerCustomEditorProvider(viewTypeOf(type), new ToolEditorProvider(context, type, tools), {
+  static register(context: vscode.ExtensionContext, type: AnyToolType, tools: Tools, versions?: ToolVersions): vscode.Disposable {
+    return vscode.window.registerCustomEditorProvider(viewTypeOf(type), new ToolEditorProvider(context, type, tools, versions), {
       webviewOptions: { retainContextWhenHidden: true },
       supportsMultipleEditorsPerDocument: true,
     });
@@ -867,7 +872,11 @@ export class ToolEditorProvider implements vscode.CustomTextEditorProvider {
       handBack(document.uri, viewTypeOf(this.type), panel);
       return;
     }
-    const diagram = new OpenTool(this.type, document, panel);
+    // The version its tool's setting names now: the editor keeps it, whatever the setting becomes (etalii.adp spec 095, FR-006).
+    const chosen = this.versions?.chosen(this.type, document.uri) ?? { type: this.type, version: 'Code' as const };
+    if (chosen.fellBack !== undefined) this.versions?.tellFallBack(this.type, chosen.fellBack);
+    const diagram = new OpenTool(chosen.type, document, panel);
+    diagram.version = chosen.version;
     if (this.type.indexed !== undefined) {
       diagram.links = this.tools.links;
       // What the file watcher missed is read now; the index announces it, and the diagram is drawn again.

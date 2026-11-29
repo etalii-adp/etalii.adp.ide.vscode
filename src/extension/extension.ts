@@ -14,6 +14,8 @@ import { watchSuggestions } from './suggestions';
 import { ToolboxView } from './toolboxView';
 import { ToolEditorProvider, Tools } from './toolEditor';
 import { toolTypesAt } from './toolTypes';
+import { ToolVersions } from './toolVersions';
+import { versionMark, versionSentence } from '../core/described/versions';
 
 /** What activation hands back, so tests can see what was registered. */
 export interface AdpApi {
@@ -31,9 +33,26 @@ export function activate(context: vscode.ExtensionContext): AdpApi {
   const tools = new Tools(findings, links, types);
   context.subscriptions.push(findings, links, tools);
 
+  // Which version of a tool opens a document is its tool's setting, read as the document opens (etalii.adp spec 095).
+  const versions = new ToolVersions(context.extensionPath);
   for (const type of types) {
-    context.subscriptions.push(ToolEditorProvider.register(context, type, tools));
+    context.subscriptions.push(ToolEditorProvider.register(context, type, tools, versions));
   }
+  // Which version has the active document open, at the editor: shown only for the Definition version (FR-007).
+  const mark = vscode.window.createStatusBarItem('etalii.adp.toolVersion', vscode.StatusBarAlignment.Right, 100);
+  mark.name = 'ADP tool version';
+  const showMark = (): void => {
+    const active = tools.active;
+    if (versionMark(active?.version) === undefined || active === undefined) {
+      mark.hide();
+      return;
+    }
+    mark.text = `ADP: ${versionMark(active.version)}`;
+    mark.tooltip = versionSentence(active.type.displayName);
+    mark.accessibilityInformation = { label: versionSentence(active.type.displayName) };
+    mark.show();
+  };
+  context.subscriptions.push(mark, tools.onDidChange(showMark));
   context.subscriptions.push(ToolboxView.register(context, tools), PropertiesView.register(context, tools), RegistrationEditorProvider.register(types));
   watchSuggestions(context, types);
   watchReopening(context, types);

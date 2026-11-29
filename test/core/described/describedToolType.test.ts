@@ -65,6 +65,8 @@ describe('the Definition version of a tool type', () => {
     const answered = type.edit(source, { kind: 'action', action: 'causal-loop.add-link', id: 'variable:deaths', params: { value: 'sanitation' } }, {}, false);
     expect(spliced(source.text, answered)).toContain('link deaths -> sanitation');
     expect(type.edit(source, { kind: 'action', action: 'causal-loop.no-such-action', id: 'variable:deaths' }, {}, false).kind).toBe('refused');
+    // A request that only checks its values writes nothing.
+    expect(type.edit(source, { kind: 'action', action: 'causal-loop.add-link', id: 'variable:deaths', params: { value: 'sanitation' }, check: true }, {}, false)).toEqual({ kind: 'applied', splices: [] });
   });
 
   it('is not offered for a description that does not load, is another tool\'s, or fails in the runtime', () => {

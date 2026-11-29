@@ -125,7 +125,10 @@ export function describedToolType(code: DiagramToolType, description: Descriptio
       if (request.kind === 'action' && exportOf(request.action) !== undefined) return code.edit(source, request, options, confirmed);
       let sentence = 'This could not be done.';
       const outcome = ask('edit', source, (said) => { sentence = said; }, request, options, confirmed);
-      return isObject(outcome) && typeof outcome.kind === 'string' ? (outcome as unknown as EditOutcome) : { kind: 'refused', sentence };
+      if (!isObject(outcome) || typeof outcome.kind !== 'string') return { kind: 'refused', sentence };
+      // A request that only checks its values writes nothing: what would be applied is an applied outcome of no splice.
+      const checks = (request.kind === 'action' || request.kind === 'drop') && request.check === true;
+      return checks && outcome.kind === 'applied' ? { kind: 'applied', splices: [] } : (outcome as unknown as EditOutcome);
     },
   };
 }

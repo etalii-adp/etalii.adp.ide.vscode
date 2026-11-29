@@ -6,7 +6,9 @@ All notable changes to **ADP: A Different Perspective** are listed here, newest 
 
 ### Added
 
-- **Settings:** the editor's Settings now have an **ADP** page. Under **Tools** it lists every tool, each with the version that opens its files: **Code**, the tool as the extension has run it so far, or **Definition**, the tool run from its ADP tool description. Every tool is at Code, and none can be changed yet: a tool's setting opens up when its Definition version arrives.
+- **Settings:** the editor's Settings now have an **ADP** page. Under **Tools** it lists every tool, each with the version that opens its files: **Code**, the tool as the extension has run it so far, or **Definition**, the tool run from its ADP tool description. A tool's setting opens up when its Definition version arrives; the others offer Code alone.
+
+- **Causal loop diagram:** can now be set to **Definition** under **ADP > Tools**. Its diagrams then open with the tool run from its ADP tool description, by the same runtime the ADP desktop application uses, from the next file you open. The ADP Toolbox view and the status bar say **Definition** while such a diagram is active. Files are written the same either way, and you can switch back at any time. A few things look or behave a little differently, such as the circular arrow at a loop's identifier.
 
 ### Changed
 
