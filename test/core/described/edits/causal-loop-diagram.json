@@ -1,0 +1,176 @@
+{
+  "example": "reference.cld",
+  "steps": [
+    {
+      "request": {
+        "kind": "rename",
+        "id": "variable:population",
+        "text": "People"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "variable:births",
+        "field": "causal-loop.variable-label",
+        "value": "Births per year"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.make-negative",
+        "id": "link:population|births"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.toggle-delay",
+        "id": "link:population|births"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.flip-curvature",
+        "id": "link:population|births"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "link:population|births",
+        "field": "causal-loop.link-weight",
+        "value": "2.5"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "link:population|births",
+        "field": "causal-loop.link-label",
+        "value": "fewer births"
+      }
+    },
+    {
+      "request": {
+        "kind": "drop",
+        "entryIndex": 0,
+        "x": 300,
+        "y": -200
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "variable:variable1",
+        "field": "causal-loop.variable-label",
+        "value": "Migration"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "variable:crowding",
+        "x": 120,
+        "y": -60
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.add-link",
+        "id": "variable:variable1"
+      },
+      "answer": "population"
+    },
+    {
+      "request": {
+        "kind": "connect",
+        "from": "variable:population",
+        "to": "variable:variable1"
+      },
+      "differs": "connect"
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.rename-loop",
+        "id": "loop:R3"
+      },
+      "answer": "Mortality loop"
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "loop:R3",
+        "field": "causal-loop.loop-identifier",
+        "value": "B3"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.remove-link",
+        "id": "link:sanitation|deaths"
+      },
+      "confirmed": true
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "link:foodPerCapita|births",
+        "field": "causal-loop.link-polarity",
+        "value": "+"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.remove-loop",
+        "id": "loop:B2"
+      },
+      "confirmed": true
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.add-loop",
+        "id": "variable:sanitation"
+      },
+      "answer": "B9"
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "variable:variable1",
+        "x": 320,
+        "y": -180
+      },
+      "differs": "node-size:Variable"
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.add-variable",
+        "x": -300,
+        "y": 200
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.remove-variable",
+        "id": "variable:deaths"
+      },
+      "confirmed": true
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "causal-loop.arrange"
+      }
+    }
+  ]
+}

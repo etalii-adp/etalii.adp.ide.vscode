@@ -1,30 +1,13 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { describedToolType, type DescribedRuntime, type DescriptionFiles } from '../../../src/core/described/describedToolType';
+import { describedToolType, type DescribedRuntime } from '../../../src/core/described/describedToolType';
 import type { DiagramToolType, EditOutcome, Source } from '../../../src/core/frame/toolType';
 import { toolTypesAt } from '../../../src/extension/toolTypes';
+import { description, root, runtime } from './runtime';
 
 // The Definition version of a tool type over the runtime the plug-in ships (etalii.adp spec 095, T014): the causal
 // loop diagram run from its tool description, in the frame's own contract, beside its Code version.
-const root = join(__dirname, '..', '..', '..');
-const glue = join(root, 'vendor', 'atd-lsp', 'adp_atd_lsp.js');
-
-interface Tools { call(method: string, parameters: string): string }
-const wasm = createRequire(__filename)(glue) as { WasmTools: new () => Tools };
-
-function runtime(): DescribedRuntime {
-  const tools = new wasm.WasmTools();
-  return { call: (method, ...parameters) => JSON.parse(tools.call(method, JSON.stringify(parameters))) as unknown };
-}
-
-function description(tool: string): DescriptionFiles {
-  const folder = join(root, 'definitions', tool);
-  const files = Object.fromEntries(readdirSync(folder).filter((file) => file.endsWith('.atd')).map((file) => [file, readFileSync(join(folder, file), 'utf8')]));
-  return { root: `${tool}.atd`, files };
-}
-
 const code = toolTypesAt(root).find((type) => type.origin === 'systems/causal-loop-diagram') as DiagramToolType;
 const example = (name: string): Source => {
   const folder = join(root, 'examples', 'causal-loop-diagram', name);

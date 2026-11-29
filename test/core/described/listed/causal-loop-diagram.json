@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ask-form",
+    "reason": "A question an action asks first is asked by the runtime under the action's own name, with an empty field and the action's name on its button; the Code version asks it under the operation's title, starts the field at the present value and says Apply. Closed by the runtime: a prompt's title, initial value and button are the operation's to state."
+  },
+  {
+    "name": "connect",
+    "reason": "A line drawn from one variable to another: the Code version runs the description's connect operation, which writes the link with its + and names the loop it closes; the runtime's canvas makes the relation alone, without a polarity. Closed by the runtime: a drawn relation runs the operation its edge's connect names."
+  },
+  {
+    "name": "fields:Loop",
+    "reason": "The Runs through row of a loop: the Code version always offers the loop's own cycle as a choice; the runtime offers no choice where that cycle is the only one. Closed by the runtime."
+  },
+  {
+    "name": "node-drawn:Loop",
+    "reason": "The description's notation draws a circular arrow at a loop's identifier, which the runtime draws; the Code version draws the identifier alone. Closed by this host, whose Code version leaves the arrow out."
+  },
+  {
+    "name": "node-place:Loop",
+    "reason": "A loop's box is what is drawn of it: with the circular arrow above its identifier (node-drawn:Loop) its middle lies higher than the identifier's alone. Follows from node-drawn:Loop."
+  },
+  {
+    "name": "node-size:Loop",
+    "reason": "A loop's box is what is drawn of it, as wide as its identifier and name; the Code version gives every loop 80 by 40. Follows from node-drawn:Loop."
+  },
+  {
+    "name": "node-size:Variable",
+    "reason": "A variable whose label is longer than its least width: the Code version widens it to the label at the notation's font size and padding (14 units and 14 at each side); the runtime widens it as the standalone canvas did, to the label at 12 units and 8 at each side. A drag then keeps a centre that differs by half that. Closed by the runtime, or by a language where the two readings are both allowed."
+  },
+  {
+    "name": "registration-newline",
+    "reason": "A layout block the registration does not have yet: the description says it is written with CRLF, as the standalone tool wrote it, and the runtime does; the Code version writes it with LF. Closed by this host's Code version."
+  },
+  {
+    "name": "toolbox-ids",
+    "reason": "An entry of the toolbox is named by its own id in the runtime and by the action its drop runs in the Code version. Nothing a person sees; each version is asked by the id it gave."
+  }
+]
