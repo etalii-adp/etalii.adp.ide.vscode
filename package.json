@@ -688,7 +688,168 @@
         "label": "ADP",
         "icon": "$(layers)"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "ADP",
+      "properties": {
+        "adp.tools.agentActivityDiagram": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 0,
+          "markdownDescription": "Which version of Agent activity diagram opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.agentBehaviorModelling": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 1,
+          "markdownDescription": "Which version of Agent Behavior Modelling opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.causalLoopDiagram": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 2,
+          "markdownDescription": "Which version of Causal loop diagram opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.dependencyGraph": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 3,
+          "markdownDescription": "Which version of Dependency graph opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.gartnerHypeCycleGraph": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 4,
+          "markdownDescription": "Which version of Gartner hype cycle graph opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.hierarchicalRequirementDesigner": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 5,
+          "markdownDescription": "Which version of Hierarchical Requirement Designer opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.knowledge": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 6,
+          "markdownDescription": "Which version of Knowledge opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.mindMap": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 7,
+          "markdownDescription": "Which version of Mind map opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.sloMap": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 8,
+          "markdownDescription": "Which version of SLO map opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.postIncidentReviewDesigner": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 9,
+          "markdownDescription": "Which version of Post-incident review designer opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.timelineDiagram": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 10,
+          "markdownDescription": "Which version of Timeline diagram opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        },
+        "adp.tools.valueStreamMap": {
+          "type": "string",
+          "enum": [
+            "Code"
+          ],
+          "enumDescriptions": [
+            "The tool as this extension has run it so far."
+          ],
+          "default": "Code",
+          "scope": "resource",
+          "order": 11,
+          "markdownDescription": "Which version of Value stream map opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+        }
+      }
+    }
   },
   "scripts": {
     "prebuild": "node scripts/ensure-dependencies.mjs && node scripts/fetch-atd-lsp.mjs --if-missing",

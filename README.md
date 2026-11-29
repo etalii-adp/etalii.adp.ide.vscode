@@ -121,6 +121,15 @@ ADP is not affiliated with, endorsed or certified by AXELOS or PeopleCert. ITILÂ
 
 Every ADP tool is described in a tool description, and the extension helps you write your own. Files with the `.atd` extension get colouring, completion, hover, go to definition, rename, formatting, an outline and live problem checking. **ADP: New Tool Description** starts a new diagram, designer or editor from a working template, **ADP: Check Tool Description** checks every file of a description, and **ADP: Validate Tool Description** runs its test cases.
 
+## Settings
+
+Open **Settings** and search for `ADP`, or go to **Extensions > ADP**. Under **Tools** there is one setting per tool that says which version opens its files:
+
+- **Code** is the tool as the extension has run it so far. It is the default.
+- **Definition** is the same tool run from its [ADP tool description](https://github.com/etalii-adp/etalii.adp/tree/develop/specifications/atd).
+
+A change applies from the next file you open; an editor that is open stays as it is, and a file never records which version wrote it. A tool whose Definition version is not available yet offers Code alone.
+
 ## Commands
 
 All commands are in the Command Palette under **ADP**.

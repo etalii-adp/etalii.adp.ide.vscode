@@ -6,10 +6,12 @@
 //
 //   node scripts/sync-definitions.mjs <path to etalii.adp> <path to etalii.adp.ide.standalone> [<etalii.adp ref>] [<standalone ref>] [--add <path of a specification in etalii.adp>]...
 //   node scripts/sync-definitions.mjs --check
+//   node scripts/sync-definitions.mjs --manifest
 //
 // Both refs default to origin/develop. A tool type is added with --add and removed by deleting its
 // folder. --check reads no clone and writes nothing: it holds the copies to their records and
-// package.json to the copies.
+// package.json to the copies. --manifest reads no clone either: it writes package.json from the copies as they
+// are and definitions/described.json, the tools delivered as their Definition version (etalii.adp spec 095).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,6 +59,23 @@ function toolTypeIn(tool) {
   };
 }
 
+// ---- the settings under ADP, Tools (etalii.adp spec 095) ----
+
+/** The tools whose Definition version this plug-in delivers, by their folders' names: definitions/described.json, kept by hand. */
+const described = () => (existsSync('definitions/described.json') ? JSON.parse(readFileSync('definitions/described.json', 'utf8')).described ?? [] : []);
+/** "Causal loop diagram" as `causalLoopDiagram`: a tool's label as the last part of its setting's key. */
+const settingName = (label) => label.split(/[^A-Za-z0-9]+/).filter(Boolean).map((word, index) => (index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1).toLowerCase())).join('');
+const toolsPrefix = 'adp.tools.';
+
+/** One tool's setting: a choice of Code and Definition, or Code alone, with why, for a tool not delivered as Definition. */
+function toolSetting(label, order, isDescribed) {
+  const code = 'The tool as this extension has run it so far.';
+  const meaning = `Which version of ${label} opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.`;
+  return isDescribed
+    ? { type: 'string', enum: ['Code', 'Definition'], enumDescriptions: [code, 'The tool run from its ADP tool description.'], default: 'Code', scope: 'resource', order, markdownDescription: meaning }
+    : { type: 'string', enum: ['Code'], enumDescriptions: [code], default: 'Code', scope: 'resource', order, markdownDescription: `${meaning}\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed.` };
+}
+
 // The script owns the entries that carry a tool type's <vendor>.<type>, also those of a tool type whose
 // folder is gone. etalii.adp.registration and etalii.adp.openAsText have no second part and are not its.
 const ownsEditor = (entry) => /^etalii\.adp\.[^.]+\../.test(entry.viewType ?? '');
@@ -70,8 +89,11 @@ function manifestText() {
   const editors = [];
   const commands = [];
   const menus = { 'file/newFile': [], 'editor/title': [], commandPalette: [], 'explorer/context': [] };
-  for (const tool of folders()) {
+  const settings = {};
+  const delivered = new Set(described());
+  for (const [order, tool] of folders().entries()) {
     const type = toolTypeIn(tool);
+    settings[toolsPrefix + settingName(type.label)] = toolSetting(type.label, order, delivered.has(tool));
     const editor = (extensions, priority) => ({ viewType: `etalii.adp.${type.id}`, displayName: type.label, selector: extensions.map((extension) => ({ filenamePattern: `*.${extension}` })), priority });
     if (type.own.length > 0) editors.push(editor(type.own, 'default'));
     if (type.shared.length > 0) editors.push(editor(type.shared, 'option'));
@@ -96,6 +118,10 @@ function manifestText() {
     const entries = [...(contributes.menus[menu] ?? []).filter((entry) => !ownsCommand(entry)), ...(menus[menu] ?? [])];
     if (menu in contributes.menus || entries.length > 0) contributes.menus[menu] = entries;
   }
+  // The settings: the script owns every `adp.tools.` property of the ADP configuration, and nothing else of it.
+  const configuration = contributes.configuration ?? { title: 'ADP', properties: {} };
+  const kept = Object.fromEntries(Object.entries(configuration.properties ?? {}).filter(([key]) => !key.startsWith(toolsPrefix)));
+  contributes.configuration = { ...configuration, properties: { ...kept, ...settings } };
   // A checkout may have given the file CRLF line endings (.gitattributes, text=auto); it keeps the ones it has.
   return (JSON.stringify(manifest, null, 2) + '\n').replaceAll('\n', text.includes('\r\n') ? '\r\n' : '\n');
 }
@@ -124,12 +150,22 @@ if (args.includes('--check')) {
   } catch {
     expected = undefined;
   }
-  if (expected !== undefined && readFileSync('package.json', 'utf8') !== expected) concerned.push('package.json: its custom editors, commands or menus differ from what the copied definitions give');
+  if (expected !== undefined && readFileSync('package.json', 'utf8') !== expected) concerned.push('package.json: its custom editors, commands, menus or settings differ from what the copied definitions and definitions/described.json give');
   if (concerned.length > 0) {
     console.error(['The copied definitions differ from their record (npm run sync-definitions refreshes them):', ...concerned.map((line) => `- ${line}`)].join('\n'));
     process.exit(1);
   }
   console.log(`${folders().length} tool types match their records and package.json.`);
+  process.exit(0);
+}
+
+// ---- --manifest ----
+
+// package.json written from the copies as they are and definitions/described.json, reading no clone: what a change
+// of that list, which is made by hand, is followed by (etalii.adp spec 095).
+if (args.includes('--manifest')) {
+  writeFileSync('package.json', manifestText());
+  console.log(`Wrote the contributions of ${folders().length} tool types to package.json.`);
   process.exit(0);
 }
 
@@ -143,7 +179,7 @@ for (let index = 0; index < args.length; index++) {
 }
 const [adp, standalone, adpRef = 'origin/develop', standaloneRef = 'origin/develop'] = positional;
 if (!adp || !standalone || added.includes(undefined)) {
-  console.error('Usage: node scripts/sync-definitions.mjs <path to etalii.adp> <path to etalii.adp.ide.standalone> [<etalii.adp ref>] [<standalone ref>] [--add <path of a specification in etalii.adp>]...\n       node scripts/sync-definitions.mjs --check');
+  console.error('Usage: node scripts/sync-definitions.mjs <path to etalii.adp> <path to etalii.adp.ide.standalone> [<etalii.adp ref>] [<standalone ref>] [--add <path of a specification in etalii.adp>]...\n       node scripts/sync-definitions.mjs --check\n       node scripts/sync-definitions.mjs --manifest');
   process.exit(1);
 }
 
