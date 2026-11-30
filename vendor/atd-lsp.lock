@@ -1,8 +1,8 @@
 {
-  "release": "atd-v0.2.3",
+  "release": "atd-v0.3.0",
   "repository": "etalii-adp/etalii.adp.ide.desktop",
   "files": {
-    "atd-lsp-wasm.zip": "76168e02e15e8ebaa467758729c25c1cb2f5618b10f8f04cf567c016aa27e5ae",
-    "atd-walk.zip": "2b6c1eeb09b1081162c1153006e09523a4a1787ae360688bef2915685232d131"
+    "atd-lsp-wasm.zip": "a76484d447a727bf4945cfa4d0d50da0ebb1ab8356fc82f92778f781bd4f3535",
+    "atd-walk.zip": "e555a9fce4e373a7d04da0f7bd95378a03cf41b368e4ec4de8c2f20befa5a5b2"
   }
 }
