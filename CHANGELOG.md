@@ -4,6 +4,10 @@ All notable changes to **ADP: A Different Perspective** are listed here, newest 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+A pre-release: choose **Switch to Pre-Release Version** on ADP in the Extensions view to get it.
+
 ### Added
 
 - **Settings:** the editor's Settings now have an **ADP** page. Under **Tools** it lists every tool, each with the version that opens its files: **Code**, the tool as the extension has run it so far, or **Definition**, the tool run from its ADP tool description. A tool's setting opens up when its Definition version arrives; the others offer Code alone.
@@ -153,7 +157,8 @@ First release on the Visual Studio Marketplace and Open VSX.
 - **ADP Toolbox** and **ADP Properties** in the ADP view of the activity bar, **ADP: Open as Text**, and full Undo and Redo for every change.
 - Language support for `.atd` tool descriptions: colouring, completion, hover, rename, formatting and live problem checking, with **ADP: New Tool Description**, **ADP: Check Tool Description** and **ADP: Validate Tool Description**.
 
-[Unreleased]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.2.7...develop
+[Unreleased]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.3.0...develop
+[0.3.0]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.2.7...v0.3.0
 [0.2.7]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.2.6...v0.2.7
 [0.2.6]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/etalii-adp/etalii.adp.ide.vscode/compare/v0.2.4...v0.2.5

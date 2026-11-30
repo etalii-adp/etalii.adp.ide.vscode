@@ -14,7 +14,8 @@
 # run for a pull request, whose ref is refs/pull/<n>/merge. release runs for a tag v<version> pushed on a commit of
 # develop, after both other jobs passed on that commit: it makes the release v<version> with the plug-in the plugin job
 # made, and publishes that same file to the Visual Studio Marketplace and to Open VSX by trusted publishing: each store
-# trusts this repository's build.yml and takes the job's OIDC token, so no store token is kept as a secret.
+# trusts this repository's build.yml and takes the job's OIDC token, so no store token is kept as a secret. A version
+# with an odd minor number, from 0.3.0 on, is a pre-release in all three places (scripts/pre-release.mjs).
 name: Build
 
 on:
@@ -191,10 +192,17 @@ jobs:
           fi
           echo "vsix=$vsix" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          # From 0.3.0 on a version with an odd minor number is a pre-release, as scripts/pre-release.mjs says; the
+          # plug-in was packaged as one, so the stores take it as one.
+          minor=$(echo "$version" | cut -d. -f2)
+          major=$(echo "$version" | cut -d. -f1)
+          if [ $((minor % 2)) -eq 1 ] && { [ "$major" -gt 0 ] || [ "$minor" -ge 3 ]; }; then pre=true; else pre=false; fi
+          echo "pre_release=$pre" >> "$GITHUB_OUTPUT"
       - name: Make the release
         env:
           VSIX: ${{ steps.plugin.outputs.vsix }}
           VERSION: ${{ steps.plugin.outputs.version }}
+          PRE_RELEASE: ${{ steps.plugin.outputs.pre_release }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "::notice::The release $TAG exists already, so it is left as it is."
@@ -203,11 +211,20 @@ jobs:
           {
             echo "ADP: A Different Perspective $VERSION, from \`develop\` at [$GITHUB_SHA]($GITHUB_SERVER_URL/$GH_REPO/commit/$GITHUB_SHA)."
             echo
+            if [ "$PRE_RELEASE" = true ]; then
+              echo "A pre-release: in the Extensions view, choose **Switch to Pre-Release Version** on ADP to get it from the store."
+              echo
+            fi
             echo "Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=etalii.adp) or [Open VSX](https://open-vsx.org/extension/etalii/adp), or download \`$(basename "$VSIX")\` below and choose **Install from VSIX...** in the Extensions view."
             echo
             echo "Checked by [this run]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID)."
           } > notes.md
-          gh release create "$TAG" "$VSIX" --verify-tag --latest --title "ADP $VERSION" --notes-file notes.md
+          # A pre-release (scripts/pre-release.mjs) is one on the Releases page too, and never the latest.
+          if [ "$PRE_RELEASE" = true ]; then
+            gh release create "$TAG" "$VSIX" --verify-tag --prerelease --latest=false --title "ADP $VERSION (pre-release)" --notes-file notes.md
+          else
+            gh release create "$TAG" "$VSIX" --verify-tag --latest --title "ADP $VERSION" --notes-file notes.md
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 22

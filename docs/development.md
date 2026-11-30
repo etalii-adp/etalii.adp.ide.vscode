@@ -51,6 +51,10 @@ git push origin v0.1.0
 
 Raise the version in `package.json` right after a release: the Marketplace accepts each version once.
 
+### Pre-releases
+
+From 0.3.0 on, a version whose minor number is odd is a pre-release (`scripts/pre-release.mjs`): `0.3.x` is one, `0.4.x` is a release. It is tagged and published in the same way. `npm run package` packages it as a pre-release, so the Marketplace and Open VSX offer it only to those who choose **Switch to Pre-Release Version** on the extension, and the Releases page marks it as a pre-release and never as the latest. The stores hold releases and pre-releases in one sequence of versions, which is why the two are told apart by the minor number: somebody on pre-releases is given the newest version of either kind.
+
 It needs, once:
 
 - A Marketplace publisher whose id is the `publisher` in `package.json` (`etalii`), made at <https://marketplace.visualstudio.com/manage>.
