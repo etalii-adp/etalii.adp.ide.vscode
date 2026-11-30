@@ -3,6 +3,7 @@ import type { FromToolbox, ToToolbox } from '../core/frame/protocol';
 import type { Tools, OpenTool } from './toolEditor';
 import { webviewHtml } from './webviewHtml';
 import { noEntries, readOnlyEntries } from '../core/frame/panels';
+import { versionMark } from '../core/described/versions';
 
 const nothingOpen = 'Open a diagram or a designer to see what can be added to it.';
 
@@ -34,6 +35,8 @@ export class ToolboxView implements vscode.WebviewViewProvider {
   }
 
   private show(): void {
+    // Which version of its tool the active document is open with, where it is not the Code version (etalii.adp spec 095, FR-007).
+    if (this.view) this.view.description = versionMark(this.tools.active?.version);
     void this.view?.webview.postMessage(entriesOf(this.tools.active));
   }
 

@@ -12,7 +12,9 @@ part of freeplane/mindmap
 ///
 /// `mindmap.dis` reads the body with the persistence plugin `net.etalii.adp.freeplane.mm`, because no FBL 0.1 rule read
 /// nested `<node>` elements whose text may be HTML; this binding states what that plugin reads and writes, rule by
-/// rule.
+/// rule. The map's document id (the central topic's `<attribute NAME="adp-id">`) and a linked node's link (a node's
+/// `<attribute NAME="adp-link">`) are the plugin's from 0.2.0, as FBL §17.2 lets a plugin reader say where its
+/// document id is kept; mindmap.md §3.8 is that contract (spec 089).
 binding freeplane family xml {
   label "Freeplane mind map"
   claims { extensions: [".mm"], origins: ["freeplane/mindmap"], marker: { pattern: r"^<map[\s>]", lines: 5 } }
@@ -41,13 +43,22 @@ binding freeplane family xml {
       child: "richcontent[@TYPE='NOTE']"
       content: "html-paragraphs"
       empty: remove
+      create: {
+        emit: "<richcontent TYPE=\"NOTE\"><html><head/><body>{value}</body></html></richcontent>",
+        place: { before: "node" }
+      }
     }
     /// `LINK` exactly as stored: present (empty or not) or absent; unlinking removes it.
     attribute link from attribute "LINK" { empty: remove }
     /// `FOLDED="true"`, any case: read, never written.
-    attribute folded from attribute "FOLDED" { readOnly: "Folding is a viewer's state and is never written to the map." }
+    attribute folded from attribute "FOLDED" {
+      default: "false"
+      readOnly: "Folding is a viewer's state and is never written to the map."
+    }
     /// `POSITION` on a first-level node: read, never written.
-    attribute position from attribute "POSITION" { readOnly: "The side follows Freeplane's layout and is kept as Freeplane wrote it." }
+    attribute position from attribute "POSITION" {
+      readOnly: "The side follows Freeplane's layout and is kept as Freeplane wrote it."
+    }
     /// A new node is `<node TEXT="…" ID="ID_…"/>`, its attributes in that order, as the last child or right after the
     /// node an operation names.
     insert { place: "last-child", emit: "<node TEXT=\"{text}\" ID=\"{id}\"/>" }

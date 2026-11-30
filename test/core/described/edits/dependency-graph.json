@@ -1,0 +1,210 @@
+{
+  "example": "services.dgr",
+  "steps": [
+    {
+      "request": {
+        "kind": "rename",
+        "id": "checkout-web",
+        "text": "Shop"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "api-gateway",
+        "field": "dependencies.label",
+        "value": "Gateway"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "checkout-web",
+        "x": 40,
+        "y": 120
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "order-service",
+        "x": 560,
+        "y": 180
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "identity-service",
+        "field": "dependencies.row",
+        "value": "6"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "identity-service",
+        "field": "dependencies.x",
+        "value": "820"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "dependencies.remove",
+        "id": "notification-service"
+      },
+      "confirmed": true
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "dependencies.disconnect",
+        "id": "r-web-gateway"
+      },
+      "confirmed": true
+    },
+    {
+      "request": {
+        "kind": "rename",
+        "id": "r-gateway-identity",
+        "text": "checks tokens with"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "r-gateway-orders",
+        "field": "dependencies.label",
+        "value": "sends orders to"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "api-gateway",
+        "x": 300,
+        "y": 240
+      }
+    },
+    {
+      "request": {
+        "kind": "rename",
+        "id": "order-service",
+        "text": "Orders"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "order-service",
+        "field": "dependencies.row",
+        "value": "1"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "identity-service",
+        "x": 800,
+        "y": 300
+      }
+    },
+    {
+      "request": {
+        "kind": "rename",
+        "id": "identity-service",
+        "text": "Identity"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "checkout-web",
+        "field": "dependencies.x",
+        "value": "12"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "order-service",
+        "x": 500,
+        "y": 60
+      }
+    },
+    {
+      "request": {
+        "kind": "rename",
+        "id": "api-gateway",
+        "text": "API gateway"
+      }
+    },
+    {
+      "request": {
+        "kind": "setField",
+        "id": "api-gateway",
+        "field": "dependencies.row",
+        "value": "3"
+      }
+    },
+    {
+      "request": {
+        "kind": "move",
+        "id": "checkout-web",
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "dependencies.add-after",
+        "id": "checkout-web"
+      }
+    },
+    {
+      "request": {
+        "kind": "action",
+        "action": "dependencies.add-below",
+        "id": "api-gateway"
+      }
+    },
+    {
+      "request": {
+        "kind": "drop",
+        "entryIndex": 0,
+        "x": 700,
+        "y": 300
+      }
+    },
+    {
+      "request": {
+        "kind": "connect",
+        "from": "payment-service",
+        "to": "orders-db",
+        "fromAnchor": "right"
+      }
+    },
+    {
+      "request": {
+        "kind": "connect",
+        "from": "payment-service",
+        "to": "inventory-service",
+        "fromAnchor": "left"
+      }
+    },
+    {
+      "request": {
+        "kind": "connect",
+        "from": "orders-db",
+        "to": "",
+        "toPoint": {
+          "x": 900,
+          "y": 420
+        },
+        "fromAnchor": "right"
+      }
+    }
+  ]
+}

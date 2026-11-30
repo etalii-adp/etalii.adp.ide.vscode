@@ -721,28 +721,32 @@
         "adp.tools.causalLoopDiagram": {
           "type": "string",
           "enum": [
-            "Code"
+            "Code",
+            "Definition"
           ],
           "enumDescriptions": [
-            "The tool as this extension has run it so far."
+            "The tool as this extension has run it so far.",
+            "The tool run from its ADP tool description."
           ],
           "default": "Code",
           "scope": "resource",
           "order": 2,
-          "markdownDescription": "Which version of Causal loop diagram opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+          "markdownDescription": "Which version of Causal loop diagram opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description."
         },
         "adp.tools.dependencyGraph": {
           "type": "string",
           "enum": [
-            "Code"
+            "Code",
+            "Definition"
           ],
           "enumDescriptions": [
-            "The tool as this extension has run it so far."
+            "The tool as this extension has run it so far.",
+            "The tool run from its ADP tool description."
           ],
           "default": "Code",
           "scope": "resource",
           "order": 3,
-          "markdownDescription": "Which version of Dependency graph opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description.\n\nThe Definition version of this tool is not available yet, so this setting cannot be changed."
+          "markdownDescription": "Which version of Dependency graph opens its files, from the next file opened. **Code** is the tool as this extension has run it so far. **Definition** is the tool run from its ADP tool description."
         },
         "adp.tools.gartnerHypeCycleGraph": {
           "type": "string",

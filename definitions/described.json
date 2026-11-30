@@ -1,3 +1,6 @@
 {
-  "described": []
+  "described": [
+    "causal-loop-diagram",
+    "dependency-graph"
+  ]
 }
