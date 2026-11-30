@@ -1,5 +1,6 @@
 {
   "described": [
-    "causal-loop-diagram"
+    "causal-loop-diagram",
+    "dependency-graph"
   ]
 }

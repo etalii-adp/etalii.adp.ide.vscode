@@ -128,7 +128,7 @@ Open **Settings** and search for `ADP`, or go to **Extensions > ADP**. Under **T
 - **Code** is the tool as the extension has run it so far. It is the default.
 - **Definition** is the same tool run from its [ADP tool description](https://github.com/etalii-adp/etalii.adp/tree/develop/specifications/atd).
 
-A change applies from the next file you open; an editor that is open stays as it is, and a file never records which version wrote it. A tool whose Definition version is not available yet offers Code alone; the causal loop diagram is the first that offers both. While a diagram opened with its Definition version is active, the ADP Toolbox view and the status bar say **Definition**.
+A change applies from the next file you open; an editor that is open stays as it is, and a file never records which version wrote it. A tool whose Definition version is not available yet offers Code alone; the causal loop diagram and the dependency graph are the first that offer both. While a diagram opened with its Definition version is active, the ADP Toolbox view and the status bar say **Definition**.
 
 ## Commands
 

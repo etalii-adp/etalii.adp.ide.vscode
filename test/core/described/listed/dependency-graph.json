@@ -1,0 +1,10 @@
+[
+  {
+    "name": "fields:Node",
+    "reason": "The X and Row rows of a node: the Code version edits them as numbers and shows X to four decimals; the runtime edits every value as text and shows it as the file writes it. Closed by the runtime: a row of a numeric attribute is a number's."
+  },
+  {
+    "name": "toolbox-ids",
+    "reason": "An entry of the toolbox is named by its own id in the runtime and by the action its drop runs in the Code version. Nothing a person sees; each version is asked by the id it gave."
+  }
+]

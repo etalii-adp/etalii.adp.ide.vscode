@@ -115,6 +115,18 @@ function made(type: DiagramToolType, source: Source, step: Step): { readonly sou
 const unix = (text: string | undefined): string | undefined => text?.replaceAll('\r\n', '\n');
 
 /**
+ * What a version left of a step, with the ids it gave to what the step made told apart from the text: an id that
+ * is drawn after the step and was not before is written as its place among them, since each version mints its own.
+ */
+function told(type: DiagramToolType, before: Source, after: Source): { readonly text: string; readonly registration: string | undefined } {
+  const ids = (source: Source): string[] => { const scene = type.view(source, {}); return [...scene.nodes.map((node) => node.id), ...scene.edges.map((edge) => edge.id)]; };
+  const known = new Set(ids(before));
+  const minted = ids(after).filter((id) => !known.has(id) && !before.text.includes(id)).sort((a, b) => after.text.indexOf(a) - after.text.indexOf(b));
+  const masked = (text: string | undefined): string | undefined => minted.reduce((masking, id, index) => masking?.replaceAll(id, `<new ${index + 1}>`), text);
+  return { text: masked(after.text)!, registration: unix(masked(after.registration)) };
+}
+
+/**
  * The names of what differs while the tool's script of edits is made by each version from the same document, each
  * once; the two documents are then both the Code version's, so that one difference is not counted at every step
  * after it. `turns` has the Definition version make every other step on the Code version's document instead, and
@@ -128,12 +140,13 @@ function scriptDifferences(code: DiagramToolType, definition: DiagramToolType, s
     if (turns) expect(definition.findings(current), `the findings before ${what}`).toEqual(code.findings(current));
     const byCode = made(code, current, step);
     const byDefinition = made(definition, current, step);
+    const [left, right] = [told(code, current, byCode.source), told(definition, current, byDefinition.source)];
     if (step.differs !== undefined) {
       // A step that is listed as differing is held to differ: one that no longer does is to be unlisted.
-      if (byDefinition.source.text !== byCode.source.text || unix(byDefinition.source.registration) !== unix(byCode.source.registration)) found.add(step.differs);
+      if (right.text !== left.text || right.registration !== left.registration) found.add(step.differs);
     } else {
-      expect(byDefinition.source.text, what).toBe(byCode.source.text);
-      expect(unix(byDefinition.source.registration), what).toBe(unix(byCode.source.registration));
+      expect(right.text, what).toBe(left.text);
+      expect(right.registration, what).toBe(left.registration);
     }
     if (byDefinition.source.registration !== byCode.source.registration && unix(byDefinition.source.registration) === unix(byCode.source.registration)) found.add('registration-newline');
     const forms = [byCode.asked, byDefinition.asked].map((asked) => (asked?.kind === 'ask' ? [asked.title, asked.confirmLabel, asked.fields.map((field) => [field.label, field.initial])] : undefined));
