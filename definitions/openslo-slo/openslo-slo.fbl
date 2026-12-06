@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.22",
   "doc": "OpenSLO's own documents, openslo/v1 (openslo-slo.dis, openslo-slo.md). A file is a YAML stream whose every document is bound (FBL 0.22): each document of a kind the diagram draws is one element, its objectives and its inline objects are elements contained in it, and every other document is listed and kept as written. The binding claims a .yaml or .yml file only when its first document's apiVersion is openslo/v1 (research R2). Nothing is ever added to OpenSLO's documents: a pinned position goes to a registration's layout block (FR-008).",
   "bindings": {

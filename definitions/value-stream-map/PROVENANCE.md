@@ -7,9 +7,9 @@ They are the definition of one tool type, copied unchanged, byte for byte, from 
 
 | File | Repository | Path | Commit | SHA-256 |
 |---|---|---|---|---|
-| `value-stream-map.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `1feef817a13f8d6453284a8febce87a182502e0c125673fc4e1887c835e2468b` |
-| `value-stream-map.dis` | `etalii.adp` | `definitions/diagrams/value-stream-map.dis` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `d3791cf9aa539cf1279f3e80c3270dc8d80f9da313dc7b4be8cc72ba1bffcf86` |
-| `value-stream-map.fbl` | `etalii.adp` | `definitions/diagrams/value-stream-map.fbl` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `57b361f1139efa8639de4b886baad2eefe22472ad9ce18ddd09aa06bc163d483` |
-| `value-stream-map.md` | `etalii.adp` | `definitions/diagrams/value-stream-map.md` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `901cc1a1867db83efe0b7cb1d1e38c8c612384a7b38f4de16a9e9383301a8a6d` |
-| `value-stream-map.notation.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.notation.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `dc25f19e29e87e470aaa4fe5fd0659ee702b3dd2cbd64bf786b397335246996a` |
-| `value-stream-map.vsm.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.vsm.atd` | `558076a01e9b2afc38e1a801affc0fc62db7da61` | `299e98bb15904b3a83e0409d9b684d468df881de379bd8a81f05b3fad4f35b3e` |
+| `value-stream-map.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.atd` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `1feef817a13f8d6453284a8febce87a182502e0c125673fc4e1887c835e2468b` |
+| `value-stream-map.dis` | `etalii.adp` | `definitions/diagrams/value-stream-map.dis` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `ded1bfec55323fe59010e6a7cf8c78dd4b55475dbd5c7429e2d8b955a3ae6f1e` |
+| `value-stream-map.fbl` | `etalii.adp` | `definitions/diagrams/value-stream-map.fbl` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `77e2e9cd223e5ecdd644e6f8f65c6a649a448e09532f6eebf8852ef8d9d3dcbd` |
+| `value-stream-map.md` | `etalii.adp` | `definitions/diagrams/value-stream-map.md` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `901cc1a1867db83efe0b7cb1d1e38c8c612384a7b38f4de16a9e9383301a8a6d` |
+| `value-stream-map.notation.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.notation.atd` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `dc25f19e29e87e470aaa4fe5fd0659ee702b3dd2cbd64bf786b397335246996a` |
+| `value-stream-map.vsm.atd` | `etalii.adp` | `definitions/diagrams/value-stream-map.vsm.atd` | `838cc53f8fda80243552ceedadb64dfb22081d29` | `299e98bb15904b3a83e0409d9b684d468df881de379bd8a81f05b3fad4f35b3e` |
