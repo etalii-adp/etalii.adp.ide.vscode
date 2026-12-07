@@ -4,6 +4,10 @@ All notable changes to **ADP: A Different Perspective** are listed here, newest 
 
 ## [Unreleased]
 
+### Changed
+
+- The extension's home page and its "More about ADP" link lead to the ADP documentation at akmeon.net.
+
 ## [0.3.0] - 2026-11-30
 
 A pre-release: choose **Switch to Pre-Release Version** on ADP in the Extensions view to get it.

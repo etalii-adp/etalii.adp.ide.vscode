@@ -158,7 +158,7 @@ Visual Studio Code 1.140 or later. Nothing else needs to be installed or running
 
 - Release notes: see the [changelog](CHANGELOG.md).
 - Questions, ideas and bug reports: [GitHub issues](https://github.com/etalii-adp/etalii.adp.ide.vscode/issues).
-- More about ADP and its other hosts: [etalii.net/adp](https://etalii.net/adp/).
+- More about ADP and its other hosts: [akmeon.net](https://akmeon.net/).
 - Building or contributing to the extension: [docs/development.md](docs/development.md).
 
 ## Licence
