@@ -34,6 +34,7 @@ Every tool type is read from its definition, never written in code (etalii.adp s
 
 - `develop` is the integration branch.
 - Feature work happens on its own branch named `features/<name>`, in its own worktree; a Spec Kit feature's branch is named as etalii.adp's Spec Kit named it, `features/<number>-<name>`. The one exception is `claude/<name>`, which Claude's cloud sessions are handed by their harness.
+- Pull requests are merged with a merge commit, never a squash or a rebase.
 - A feature branch is never merged locally into `develop`. When its work is done, push the branch from the worktree it was built in to `origin` and open a pull request into `develop`; nothing reaches `develop` except through a pull request.
 - When the pull request is merged or closed, delete the branch locally and on `origin`, and remove the worktree.
 

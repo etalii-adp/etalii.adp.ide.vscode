@@ -7,7 +7,7 @@
   "license": "Apache-2.0",
   "icon": "media/icon.png",
   "private": true,
-  "homepage": "https://etalii.net/adp",
+  "homepage": "https://akmeon.net",
   "repository": {
     "type": "git",
     "url": "https://github.com/etalii-adp/etalii.adp.ide.vscode.git"

@@ -1,6 +1,6 @@
 # Tool types
 
-The tool types this Visual Studio Code plug-in supports or plans to support, each of one kind (diagram, designer or editor, as the [ADP glossary](https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md) defines them), with how far along each one is, the theory behind its notation and an example. The format is the one [etalii.adp.ide.standalone's `docs/tools.md`](https://github.com/etalii-adp/etalii.adp.ide.standalone/blob/develop/docs/tools.md) uses, so the [ADP website](https://etalii.net/adp) reads every host's catalogue the same way.
+The tool types this Visual Studio Code plug-in supports or plans to support, each of one kind (diagram, designer or editor, as the [ADP glossary](https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md) defines them), with how far along each one is, the theory behind its notation and an example. The format is the one [etalii.adp.ide.standalone's `docs/tools.md`](https://github.com/etalii-adp/etalii.adp.ide.standalone/blob/develop/docs/tools.md) uses, so the [ADP website](https://akmeon.net) reads every host's catalogue the same way.
 
 **This document is a living catalog: move a row's state in the same change that moves the tool, and add a row when a new tool type is identified.** The website's tool catalogue is refreshed from this file, so a row missing here is a tool missing there.
 
